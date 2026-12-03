@@ -280,7 +280,6 @@
   position: relative;
   transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
-  transform-style: preserve-3d;
 }
 
 .tilt-surface::after {
