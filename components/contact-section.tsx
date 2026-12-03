@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { EMAIL, SOCIALS } from "@/lib/content"
 import { useI18n } from "@/lib/i18n/context"
 import { SectionHeader } from "@/components/section-header"
+import { EASE } from "@/components/motion"
 
 export function ContactSection() {
   const ref = useRef(null)
@@ -38,7 +39,7 @@ export function ContactSection() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            transition={{ ease: EASE, duration: 0.5, delay: 0.15 }}
             className="space-y-6"
           >
             <div className="flex items-start gap-4">
@@ -100,7 +101,7 @@ export function ContactSection() {
           <motion.form
             initial={{ opacity: 0, x: 20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            transition={{ ease: EASE, duration: 0.5, delay: 0.15 }}
             onSubmit={handleSubmit}
             className="glass rounded-2xl p-7"
           >

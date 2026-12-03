@@ -180,6 +180,16 @@
   background-clip: text;
 }
 
+/* Same gradient for titles split into animated words: each word is its own
+   layer once transformed, so the clip has to sit on the words, not the parent. */
+.gradient-text-words > span {
+  background: linear-gradient(135deg, oklch(0.75 0.15 180), oklch(0.65 0.18 280));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-bottom: 0.08em;
+}
+
 /* Glow effects */
 .glow {
   box-shadow: 0 0 30px oklch(0.75 0.15 180 / 0.3),
@@ -255,4 +265,133 @@
 .reveal-all [style*="opacity: 0"] {
   opacity: 1 !important;
   transform: none !important;
+  filter: none !important;
+  clip-path: none !important;
+}
+
+/* ---------- Motion layer ---------- */
+
+/* Pointer-tracked card: tilt + spotlight. Variables are written by TiltSurface. */
+.tilt-surface {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
+  transform-style: preserve-3d;
+}
+
+.tilt-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    oklch(0.75 0.15 180 / 0.14),
+    transparent 60%
+  );
+}
+
+.tilt-surface:hover::after {
+  opacity: 1;
+}
+
+/* Gradient hairline that lights up around a hovered card. */
+.tilt-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    oklch(0.75 0.15 180 / 0.8),
+    oklch(0.65 0.18 280 / 0.4) 40%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  z-index: 2;
+}
+
+.tilt-surface:hover::before {
+  opacity: 1;
+}
+
+/* Rotating conic ring behind the portrait. */
+@property --ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+.portrait-ring {
+  background: conic-gradient(
+    from var(--ring-angle),
+    oklch(0.75 0.15 180),
+    oklch(0.65 0.18 280),
+    transparent 40%,
+    oklch(0.75 0.15 180)
+  );
+  animation: ring-spin 6s linear infinite;
+}
+
+/* Sheen that sweeps across primary buttons on hover. */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.35), transparent);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.sheen:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .tilt-surface {
+    transform: none;
+  }
+  .tilt-surface::before,
+  .tilt-surface::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .portrait-ring,
+  .animate-ping,
+  .animate-bounce {
+    animation: none;
+  }
+  .tilt-surface {
+    transform: none;
+  }
 }

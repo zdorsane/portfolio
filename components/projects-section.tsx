@@ -1,13 +1,14 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
+import { AnimatePresence, motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
-import { ArrowUpRight, ChevronDown, ChevronUp, ExternalLink, Github } from "lucide-react"
+import { ArrowUpRight, ChevronDown, ChevronUp, ExternalLink, Github, Sparkles } from "lucide-react"
 import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
 import { projects } from "@/lib/content"
 import { useI18n } from "@/lib/i18n/context"
 import { SectionHeader } from "@/components/section-header"
+import { EASE, TiltSurface } from "@/components/motion"
 
 const INITIAL_OTHERS = 6
 
@@ -39,9 +40,13 @@ export function ProjectsSection() {
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                initial={{ opacity: 0, y: 48, x: index % 2 === 1 ? 24 : -24 }}
+                whileInView={{ opacity: 1, y: 0, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.9, ease: EASE }}
+              >
+              <TiltSurface
+                max={2.5}
                 className="glass rounded-2xl overflow-hidden grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] group"
               >
                 <a
@@ -53,13 +58,20 @@ export function ProjectsSection() {
                   }`}
                   aria-label={copy.title}
                 >
+                  <motion.div
+                    className="absolute inset-0"
+                    initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+                    whileInView={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 1.1, delay: 0.15, ease: EASE }}
+                  >
                   {project.image ? (
                     <Image
                       src={project.image}
                       alt=""
                       fill
                       sizes="(max-width: 768px) 100vw, 45vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.06]"
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-primary/20 via-secondary/40 to-transparent">
@@ -68,6 +80,7 @@ export function ProjectsSection() {
                       </span>
                     </div>
                   )}
+                  </motion.div>
                   <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-transparent" />
                 </a>
 
@@ -126,22 +139,25 @@ export function ProjectsSection() {
                     ))}
                   </div>
                 </div>
+              </TiltSurface>
               </motion.article>
             )
           })}
         </div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.3 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.7, ease: EASE }}
           className="text-center mb-8"
         >
           <h3 className="text-lg font-semibold mb-1">{t.projects.otherTitle}</h3>
           <p className="text-sm text-muted-foreground">{t.projects.otherLead}</p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <AnimatePresence initial={false} mode="popLayout">
           {visibleOthers.map((project, index) => {
             const copy = t.projects.items[project.id]
             const primaryLink = project.liveUrl ?? project.repos[0]?.url ?? null
@@ -153,21 +169,33 @@ export function ProjectsSection() {
                 {...(primaryLink
                   ? { href: primaryLink, target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                initial={{ opacity: 0, y: 24 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: 0.35 + (index % 6) * 0.06 }}
-                className={`glass rounded-xl overflow-hidden group flex flex-col ${
-                  primaryLink ? "hover:border-primary/40 transition-colors" : ""
+                layout
+                initial={{ opacity: 0, y: 32, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.25 } }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.7, delay: (index % 3) * 0.08, ease: EASE }}
+                className="block h-full"
+              >
+              <TiltSurface
+                className={`glass rounded-xl overflow-hidden group flex flex-col h-full ${
+                  primaryLink ? "hover:border-primary/40" : ""
                 }`}
               >
                 <div className="relative aspect-16/10 bg-secondary/40 overflow-hidden">
+                  {project.isNew && (
+                    <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground shadow-lg shadow-primary/30">
+                      <Sparkles className="w-3 h-3" />
+                      {t.projects.newBadge}
+                    </span>
+                  )}
                   {project.image ? (
                     <Image
                       src={project.image}
                       alt=""
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.07]"
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-primary/15 to-transparent">
@@ -203,17 +231,19 @@ export function ProjectsSection() {
                     ))}
                   </div>
                 </div>
+              </TiltSurface>
               </Card>
             )
           })}
-        </div>
+          </AnimatePresence>
+        </motion.div>
 
         {others.length > INITIAL_OTHERS && (
           <div className="text-center mt-10">
             <button
               type="button"
               onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors font-medium text-sm"
+              className="sheen inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-all hover:-translate-y-0.5 font-medium text-sm"
             >
               {showAll ? (
                 <>

@@ -5,6 +5,7 @@ import { useRef } from "react"
 import { Brain, Check, Dna, Layout } from "lucide-react"
 import { useI18n } from "@/lib/i18n/context"
 import { SectionHeader } from "@/components/section-header"
+import { EASE, TiltSurface } from "@/components/motion"
 
 const icons = { frontend: Layout, ai: Brain } as const
 
@@ -33,9 +34,9 @@ export function FocusSection() {
                 key={card.id}
                 initial={{ opacity: 0, y: 24 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.12 }}
-                className="glass rounded-2xl p-7 flex flex-col"
+                transition={{ ease: EASE, duration: 0.5, delay: index * 0.12 }}
               >
+              <TiltSurface max={4} className="glass rounded-2xl p-7 flex flex-col h-full">
                 <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
                   <Icon className="w-5 h-5 text-primary" />
                 </div>
@@ -51,6 +52,7 @@ export function FocusSection() {
                     </li>
                   ))}
                 </ul>
+              </TiltSurface>
               </motion.div>
             )
           })}
@@ -59,7 +61,7 @@ export function FocusSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          transition={{ ease: EASE, duration: 0.5, delay: 0.3 }}
           className="mt-6 glass rounded-2xl p-7 md:p-8 relative overflow-hidden"
         >
           <div className="absolute inset-y-0 left-0 w-1 bg-linear-to-b from-primary to-cyan-500" />
@@ -82,7 +84,7 @@ export function FocusSection() {
         <motion.p
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ ease: EASE, duration: 0.5, delay: 0.4 }}
           className="mt-6 text-sm text-muted-foreground text-center"
         >
           {t.focus.aside}

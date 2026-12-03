@@ -119,7 +119,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
         <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}`}</style>
         </noscript>
         <script
           type="application/ld+json"

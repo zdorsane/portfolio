@@ -5,6 +5,7 @@ import { useRef } from "react"
 import { FileText, Quote } from "lucide-react"
 import { ATTESTATION_URL } from "@/lib/content"
 import { useI18n } from "@/lib/i18n/context"
+import { EASE } from "@/components/motion"
 
 export function ReferenceSection() {
   const ref = useRef(null)
@@ -17,7 +18,7 @@ export function ReferenceSection() {
         <motion.figure
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ ease: EASE, duration: 0.6 }}
           className="glass rounded-2xl p-8 md:p-10 relative"
         >
           <Quote className="w-9 h-9 text-primary/30 mb-5" aria-hidden />

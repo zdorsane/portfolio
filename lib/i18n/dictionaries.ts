@@ -49,6 +49,7 @@ export type Dictionary = {
     code: string
     showAll: string
     showLess: string
+    newBadge: string
     items: Record<string, Entry>
   }
   experience: {
@@ -187,6 +188,7 @@ const en: Dictionary = {
     code: "Code",
     showAll: "Show all projects",
     showLess: "Show fewer",
+    newBadge: "New",
     items: {
       "twin-covia": {
         title: "Twin Covia — AI for precision oncology",
@@ -207,6 +209,16 @@ const en: Dictionary = {
         title: "ActivMaths — EdTech platform",
         description:
           "Interactive maths courses plus a full learning-management system. I owned the UI/UX end to end — Figma design system through to the React implementation — for both the student course platform and the progress-tracking dashboard.",
+      },
+      afaq: {
+        title: "AFAQ — learning-support platform",
+        description:
+          "Platform connecting parents with qualified specialists to help children with reading, writing and spelling difficulties: file review, a personalised support plan, weekly progress tracking and a parent dashboard. Trilingual Arabic/French/English with RTL.",
+      },
+      go4visa: {
+        title: "Go4Visa — study-abroad consultancy",
+        description:
+          "Site for an educational consultancy guiding students towards scholarships, summer programmes and visa applications. Animated globe hero, opportunity catalogue, step-by-step process, FAQ and quote requests, in English, French and Arabic.",
       },
       "elite-sante-dentaire": {
         title: "Elite Santé Dentaire — dental practice",
@@ -491,6 +503,7 @@ const fr: Dictionary = {
     code: "Code",
     showAll: "Voir tous les projets",
     showLess: "Réduire",
+    newBadge: "Nouveau",
     items: {
       "twin-covia": {
         title: "Twin Covia — l'IA au service de l'oncologie de précision",
@@ -511,6 +524,16 @@ const fr: Dictionary = {
         title: "ActivMaths — plateforme EdTech",
         description:
           "Cours de mathématiques interactifs et un LMS complet. J'ai pris en charge l'UI/UX de bout en bout — du design system Figma à l'implémentation React — pour la plateforme de cours et le tableau de bord de suivi des progrès.",
+      },
+      afaq: {
+        title: "AFAQ — plateforme de soutien scolaire",
+        description:
+          "Plateforme qui met les parents en relation avec des spécialistes qualifiés pour accompagner les enfants en difficulté de lecture, d'écriture et d'orthographe : examen du dossier, plan de soutien personnalisé, suivi hebdomadaire des progrès et espace parent. Trilingue arabe/français/anglais avec RTL.",
+      },
+      go4visa: {
+        title: "Go4Visa — conseil pour études à l'étranger",
+        description:
+          "Site d'un cabinet de conseil éducatif qui accompagne les étudiants vers les bourses, les programmes d'été et les demandes de visa. Hero animé avec globe, catalogue d'opportunités, parcours étape par étape, FAQ et demande de devis, en anglais, français et arabe.",
       },
       "elite-sante-dentaire": {
         title: "Elite Santé Dentaire — cabinet dentaire",

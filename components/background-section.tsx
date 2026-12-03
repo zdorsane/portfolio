@@ -6,6 +6,7 @@ import { Award, GraduationCap, Languages, Users } from "lucide-react"
 import { certifications, community, education, languages } from "@/lib/content"
 import { useI18n } from "@/lib/i18n/context"
 import { SectionHeader } from "@/components/section-header"
+import { EASE } from "@/components/motion"
 
 export function BackgroundSection() {
   const ref = useRef(null)
@@ -77,7 +78,7 @@ export function BackgroundSection() {
                 key={column.key}
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
+                transition={{ ease: EASE, duration: 0.5, delay: index * 0.08 }}
                 className="rounded-2xl border border-border/60 p-6"
               >
                 <div className="flex items-center gap-2.5 mb-5">

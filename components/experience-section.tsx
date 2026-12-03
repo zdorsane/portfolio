@@ -6,6 +6,7 @@ import { MapPin } from "lucide-react"
 import { experiences } from "@/lib/content"
 import { useI18n } from "@/lib/i18n/context"
 import { SectionHeader } from "@/components/section-header"
+import { EASE } from "@/components/motion"
 
 export function ExperienceSection() {
   const ref = useRef(null)
@@ -34,7 +35,7 @@ export function ExperienceSection() {
                   key={exp.id}
                   initial={{ opacity: 0, x: -16 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ ease: EASE, duration: 0.5, delay: index * 0.1 }}
                   className="relative pl-10"
                 >
                   <span

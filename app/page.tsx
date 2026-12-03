@@ -1,5 +1,7 @@
 "use client"
 
+import { MotionConfig } from "framer-motion"
+import { ScrollProgress } from "@/components/motion"
 import { DNABackground } from "@/components/dna-background"
 import { ParticleBackground } from "@/components/particle-background"
 import { Navbar } from "@/components/navbar"
@@ -15,7 +17,8 @@ import { Footer } from "@/components/footer"
 
 export default function PortfolioPage() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <ScrollProgress />
       <DNABackground />
       <ParticleBackground />
 
@@ -42,6 +45,6 @@ export default function PortfolioPage() {
 
         <Footer />
       </div>
-    </>
+    </MotionConfig>
   )
 }

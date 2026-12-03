@@ -5,6 +5,7 @@ import { useRef } from "react"
 import { skillGroups } from "@/lib/content"
 import { useI18n } from "@/lib/i18n/context"
 import { SectionHeader } from "@/components/section-header"
+import { EASE } from "@/components/motion"
 
 export function SkillsSection() {
   const ref = useRef(null)
@@ -33,7 +34,7 @@ export function SkillsSection() {
               key={group.id}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ ease: EASE, duration: 0.5, delay: index * 0.1 }}
               className="glass rounded-2xl p-6"
             >
               <h3 className="font-bold mb-4">{t.skills.groups[group.id]}</h3>
@@ -60,7 +61,7 @@ export function SkillsSection() {
               key={group.id}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+              transition={{ ease: EASE, duration: 0.5, delay: 0.2 + index * 0.1 }}
               className="rounded-2xl border border-border/60 p-6"
             >
               <h3 className="font-semibold mb-4 text-muted-foreground">

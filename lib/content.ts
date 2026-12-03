@@ -27,6 +27,8 @@ export type Repo = { label: string; url: string }
 export type Project = {
   id: string
   featured: boolean
+  /** Shows a "New" pill on the card — keep it to the latest one or two. */
+  isNew?: boolean
   year: string
   image: string | null
   liveUrl: string | null
@@ -73,6 +75,26 @@ export const projects: Project[] = [
     liveUrl: "https://dourous.activmath.dz/",
     repos: [],
     tags: ["Next.js", "React", "Tailwind CSS", "UI/UX"],
+  },
+  {
+    id: "afaq",
+    featured: false,
+    isNew: true,
+    year: "2026",
+    image: "/images/projects/afaq.png",
+    liveUrl: "https://maharat-altaallum.vercel.app/",
+    repos: [],
+    tags: ["Next.js", "EdTech", "AR / FR / EN", "Parent dashboard"],
+  },
+  {
+    id: "go4visa",
+    featured: false,
+    isNew: true,
+    year: "2026",
+    image: "/images/projects/go4visa.png",
+    liveUrl: "https://www.go4visa.net/en",
+    repos: [],
+    tags: ["Next.js", "EN / FR / AR", "Animated hero", "Lead capture"],
   },
   {
     id: "elite-sante-dentaire",
