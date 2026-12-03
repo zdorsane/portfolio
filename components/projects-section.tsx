@@ -1,6 +1,6 @@
 "use client"
 
-import { AnimatePresence, motion, useInView } from "framer-motion"
+import { AnimatePresence, motion, useInView, type Variants } from "framer-motion"
 import { useRef, useState } from "react"
 import { ArrowUpRight, ChevronDown, ChevronUp, ExternalLink, Github, Sparkles } from "lucide-react"
 import Image from "next/image"
@@ -11,6 +11,69 @@ import { SectionHeader } from "@/components/section-header"
 import { EASE, TiltSurface } from "@/components/motion"
 
 const INITIAL_OTHERS = 6
+
+const featuredCard: Variants = {
+  hidden: (index: number) => ({ opacity: 0, y: 48, x: index % 2 === 1 ? 24 : -24 }),
+  shown: { opacity: 1, y: 0, x: 0, transition: { duration: 0.9, ease: EASE } },
+}
+
+/**
+ * Screenshot that wipes in from the left, triggered by the link box around it
+ * (never by the clipped layer itself). Don't put this inside a
+ * transform-style: preserve-3d parent: IntersectionObserver then stops firing
+ * for it in Chrome and the screenshot stays invisible.
+ */
+function FeaturedImage({
+  href,
+  label,
+  image,
+  flip,
+}: {
+  href: string
+  label: string
+  image: string | null
+  flip: boolean
+}) {
+  const ref = useRef<HTMLAnchorElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.2 })
+
+  return (
+    <a
+      ref={ref}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`relative h-56 md:h-auto md:min-h-76 overflow-hidden bg-secondary/40 ${
+        flip ? "md:order-2" : ""
+      }`}
+      aria-label={label}
+    >
+      <motion.div
+        className="absolute inset-0"
+        initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+        animate={inView ? { opacity: 1, clipPath: "inset(0 0% 0 0)" } : {}}
+        transition={{ duration: 1.1, delay: 0.15, ease: EASE }}
+      >
+        {image ? (
+          <Image
+            src={image}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 45vw"
+            className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.06]"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-primary/20 via-secondary/40 to-transparent">
+            <span className="font-mono text-3xl md:text-4xl font-bold text-primary/40 px-6 text-center">
+              {label.split("—")[0].trim()}
+            </span>
+          </div>
+        )}
+      </motion.div>
+      <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-transparent" />
+    </a>
+  )
+}
 
 export function ProjectsSection() {
   const ref = useRef(null)
@@ -40,49 +103,22 @@ export function ProjectsSection() {
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 48, x: index % 2 === 1 ? 24 : -24 }}
-                whileInView={{ opacity: 1, y: 0, x: 0 }}
+                custom={index}
+                variants={featuredCard}
+                initial="hidden"
+                whileInView="shown"
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, ease: EASE }}
               >
               <TiltSurface
                 max={2.5}
                 className="glass rounded-2xl overflow-hidden grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] group"
               >
-                <a
+                <FeaturedImage
                   href={primaryLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`relative h-56 md:h-auto md:min-h-76 overflow-hidden bg-secondary/40 ${
-                    index % 2 === 1 ? "md:order-2" : ""
-                  }`}
-                  aria-label={copy.title}
-                >
-                  <motion.div
-                    className="absolute inset-0"
-                    initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
-                    whileInView={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 1.1, delay: 0.15, ease: EASE }}
-                  >
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 100vw, 45vw"
-                      className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.06]"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-primary/20 via-secondary/40 to-transparent">
-                      <span className="font-mono text-3xl md:text-4xl font-bold text-primary/40 px-6 text-center">
-                        {copy.title.split("—")[0].trim()}
-                      </span>
-                    </div>
-                  )}
-                  </motion.div>
-                  <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-transparent" />
-                </a>
+                  label={copy.title}
+                  image={project.image}
+                  flip={index % 2 === 1}
+                />
 
                 <div className="p-7 md:p-9 flex flex-col justify-center">
                   <p className="font-mono text-xs text-muted-foreground mb-3">{project.year}</p>
