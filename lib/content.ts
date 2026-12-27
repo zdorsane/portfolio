@@ -6,14 +6,17 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://dorsanezertit.com"
 
-export const EMAIL = "zertitdorsane233@gmail.com"
+export const EMAIL = "zertitdorsane@gmail.com"
 
 export const SOCIALS = {
   github: "https://github.com/zdorsane",
   linkedin: "https://linkedin.com/in/zdorsane",
 }
 
-export const CV_URL = "/CV_Zertit_Dorsane.pdf"
+export const CV_URL = {
+  en: "/CV_Zertit_Dorsane.pdf",
+  fr: "/CV_Zertit_Dorsane_FR.pdf",
+}
 
 /**
  * Scan of the "attestation de bonne exécution" issued by SARL BADIS AI.
@@ -370,15 +373,15 @@ export const certifications: Credential[] = [
 export type Education = { id: string; school: string; year: string }
 
 export const education: Education[] = [
-  { id: "master", school: "ENSB, Constantine", year: "2024 — 2026" },
-  { id: "licence", school: "ENSB, Constantine", year: "2020 — 2023" },
+  { id: "engineer", school: "ENSB, Constantine", year: "2021 — 2026" },
+  { id: "master", school: "ENSB, Constantine", year: "2021 — 2026" },
 ]
 
 export type CommunityRole = { id: string; org: string; year: string }
 
 export const community: CommunityRole[] = [
   { id: "biovatech", org: "BiovaTech Innovation Days", year: "2026" },
-  { id: "techwaves", org: "ENSB", year: "2024 — 2026" },
+  { id: "techwaves", org: "ENSB", year: "2023 — 2026" },
   { id: "huawei", org: "Huawei", year: "2025 — 2026" },
   { id: "webexpo", org: "WebExpo · Builtec", year: "2026" },
 ]

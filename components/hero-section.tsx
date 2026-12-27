@@ -19,7 +19,7 @@ const rise: Variants = {
 }
 
 export function HeroSection() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   // Gentle parallax: the portrait drifts up and fades as the hero scrolls away.
   const { scrollY } = useScroll()
   const portraitY = useTransform(scrollY, [0, 600], [0, -80])
@@ -69,7 +69,7 @@ export function HeroSection() {
                 <a href="#contact">{t.hero.ctaContact}</a>
               </Button>
               <Button variant="ghost" asChild className="text-muted-foreground hover:text-foreground">
-                <a href={CV_URL} download>
+                <a href={CV_URL[locale]} download>
                   <Download className="w-4 h-4 mr-2" />
                   {t.hero.ctaCv}
                 </a>

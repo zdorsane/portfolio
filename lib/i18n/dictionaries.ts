@@ -120,7 +120,7 @@ const en: Dictionary = {
   meta: {
     title: "Dorsane Zertit — Frontend Developer & AI Engineer",
     description:
-      "Frontend developer specialising in React and Next.js, and AI engineer for health and life sciences. MSc Biotechnology student. I ship production interfaces and the machine learning behind them — Badis AI, Twin Covia.",
+      "Frontend developer specialising in React and Next.js, and AI engineer for health and life sciences. State engineer in biotechnology. I ship production interfaces and the machine learning behind them — Badis AI, Twin Covia.",
     ogAlt: "Dorsane Zertit — Frontend Developer & AI Engineer",
   },
   nav: {
@@ -137,7 +137,7 @@ const en: Dictionary = {
     role: "Frontend Developer & AI Engineer · Health & life sciences",
     headline: "I build fast, accessible interfaces — and the AI behind them.",
     intro:
-      "For the past year I shipped production frontend and AI features at Badis AI, and I'm building Twin Covia, a deep-learning platform for precision oncology. I'm also an MSc Biotechnology student, which is why my work keeps landing in health and science products. If you need someone who can design an interface, build it properly in React, and wire it to a real model — that's the job I do.",
+      "I shipped production frontend and AI features at Badis AI, and I'm building Twin Covia, a deep-learning platform for precision oncology. I'm also a state engineer in biotechnology with a master's in biotechnology and health, which is why my work keeps landing in health and science products. If you need someone who can design an interface, build it properly in React, and wire it to a real model — that's the job I do.",
     ctaWork: "See selected work",
     ctaContact: "Get in touch",
     ctaCv: "Download CV",
@@ -174,7 +174,7 @@ const en: Dictionary = {
     domainLabel: "Domain",
     domainTitle: "Health & life sciences",
     domainBody:
-      "I'm an MSc Biotechnology student, health specialisation — and that's not a side note, it's what points my engineering somewhere specific. I can read a multi-omics dataset, talk to researchers and clinicians in their own vocabulary, and design interfaces that don't overstate what a model actually predicts. Twin Covia — drug-sensitivity prediction for precision oncology — is that combination in a single product.",
+      "I'm a state engineer in biotechnology with a master's in biotechnology and health — and that's not a side note, it's what points my engineering somewhere specific. I can read a multi-omics dataset, talk to researchers and clinicians in their own vocabulary, and design interfaces that don't overstate what a model actually predicts. Twin Covia — drug-sensitivity prediction for precision oncology — is that combination in a single product.",
     aside:
       "I also have backend experience, and I've led teams and run tech events. Useful, but not what I'm selling.",
   },
@@ -193,7 +193,7 @@ const en: Dictionary = {
       "twin-covia": {
         title: "Twin Covia — AI for precision oncology",
         description:
-          "My own startup. A deep-learning platform that predicts drug sensitivity (IC50) from a molecule's SMILES string and a cancer cell line's multi-omics profile, using a Bi-Interaction neural network trained on CCLE data. I built the model, the FastAPI inference service, and the entire Next.js product: 3D molecule viewer, batch virtual screening, uncertainty estimates and training dashboards.",
+          "The startup I co-founded. A deep-learning platform that predicts drug sensitivity (IC50) from a molecule's SMILES string and a cancer cell line's multi-omics profile, using a Bi-Interaction neural network trained on CCLE data. I built the model, the FastAPI inference service, and the entire Next.js product: 3D molecule viewer, batch virtual screening, uncertainty estimates and training dashboards.",
       },
       dentra: {
         title: "Dentra — operating system for dental clinics",
@@ -328,14 +328,14 @@ const en: Dictionary = {
           "Shipped frontend and AI features across Badis AI's products, including the Badis conversational assistant. The company issued a written certificate of good performance at the end of the collaboration, citing quality, deadlines and commitment.",
       },
       "twin-covia": {
-        role: "Founder & Lead Engineer",
+        role: "Co-founder & Lead Engineer",
         period: "2025 — Present",
         description:
           "Building Twin Covia end to end: the predictive model, the inference API, and the product interface.",
       },
       casa: {
         role: "Web Designer & Developer",
-        period: "May 2024 — 2025",
+        period: "May 2024 — Present",
         description:
           "Designed and built client websites end to end, ran the discovery workshops, and handled deployment on Vercel and Netlify.",
       },
@@ -379,8 +379,8 @@ const en: Dictionary = {
     certifications: "Certifications",
     languages: "Languages",
     educationItems: {
-      master: "MSc Biotechnology (health)",
-      licence: "BSc Biotechnology",
+      engineer: "State Engineer Degree in Biotechnology",
+      master: "Master in Biotechnology & Health (double degree)",
     },
     communityItems: {
       biovatech: "Founder — biotech hackathon",
@@ -435,7 +435,7 @@ const fr: Dictionary = {
   meta: {
     title: "Dorsane Zertit — Développeuse Frontend & Ingénieure IA",
     description:
-      "Développeuse frontend spécialisée React et Next.js, et ingénieure IA pour la santé et les sciences du vivant. Étudiante en Master 2 Biotechnologie. Je construis des interfaces en production et les modèles qui les alimentent — Badis AI, Twin Covia.",
+      "Développeuse frontend spécialisée React et Next.js, et ingénieure IA pour la santé et les sciences du vivant. Ingénieure d'État en biotechnologie. Je construis des interfaces en production et les modèles qui les alimentent — Badis AI, Twin Covia.",
     ogAlt: "Dorsane Zertit — Développeuse Frontend & Ingénieure IA",
   },
   nav: {
@@ -452,7 +452,7 @@ const fr: Dictionary = {
     role: "Développeuse Frontend & Ingénieure IA · Santé & sciences du vivant",
     headline: "Je construis des interfaces rapides et accessibles — et l'IA derrière.",
     intro:
-      "Pendant un an j'ai livré des fonctionnalités frontend et IA en production chez Badis AI, et je développe Twin Covia, une plateforme de deep learning pour l'oncologie de précision. Je suis aussi étudiante en Master 2 Biotechnologie, ce qui explique pourquoi mon travail atterrit systématiquement sur des produits santé et science. Si vous cherchez quelqu'un qui sait concevoir une interface, la coder proprement en React et la brancher sur un vrai modèle — c'est mon métier.",
+      "J'ai livré des fonctionnalités frontend et IA en production chez Badis AI, et je développe Twin Covia, une plateforme de deep learning pour l'oncologie de précision. Je suis aussi ingénieure d'État en biotechnologie, avec un master Biotechnologie & Santé, ce qui explique pourquoi mon travail atterrit systématiquement sur des produits santé et science. Si vous cherchez quelqu'un qui sait concevoir une interface, la coder proprement en React et la brancher sur un vrai modèle — c'est mon métier.",
     ctaWork: "Voir mes projets",
     ctaContact: "Me contacter",
     ctaCv: "Télécharger le CV",
@@ -489,7 +489,7 @@ const fr: Dictionary = {
     domainLabel: "Domaine",
     domainTitle: "Santé & sciences du vivant",
     domainBody:
-      "Je suis étudiante en Master 2 Biotechnologie, spécialité santé — et ce n'est pas une note de bas de page : c'est ce qui donne une direction précise à mon travail d'ingénieure. Je sais lire un jeu de données multi-omique, parler aux chercheurs et aux cliniciens dans leur vocabulaire, et concevoir des interfaces qui ne surinterprètent pas ce qu'un modèle prédit réellement. Twin Covia — prédiction de sensibilité aux médicaments pour l'oncologie de précision — c'est exactement cette combinaison dans un seul produit.",
+      "Je suis ingénieure d'État en biotechnologie, avec un master Biotechnologie & Santé — et ce n'est pas une note de bas de page : c'est ce qui donne une direction précise à mon travail d'ingénieure. Je sais lire un jeu de données multi-omique, parler aux chercheurs et aux cliniciens dans leur vocabulaire, et concevoir des interfaces qui ne surinterprètent pas ce qu'un modèle prédit réellement. Twin Covia — prédiction de sensibilité aux médicaments pour l'oncologie de précision — c'est exactement cette combinaison dans un seul produit.",
     aside:
       "J'ai aussi de l'expérience backend, et j'ai encadré des équipes et organisé des événements tech. Utile, mais ce n'est pas ce que je vends.",
   },
@@ -508,7 +508,7 @@ const fr: Dictionary = {
       "twin-covia": {
         title: "Twin Covia — l'IA au service de l'oncologie de précision",
         description:
-          "Ma startup. Une plateforme de deep learning qui prédit la sensibilité à un médicament (IC50) à partir de la chaîne SMILES d'une molécule et du profil multi-omique d'une lignée cellulaire cancéreuse, via un réseau de neurones Bi-Interaction entraîné sur les données CCLE. J'ai construit le modèle, le service d'inférence FastAPI et tout le produit Next.js : visualiseur de molécules 3D, criblage virtuel par lots, estimation d'incertitude et tableaux de bord d'entraînement.",
+          "La startup que j'ai cofondée. Une plateforme de deep learning qui prédit la sensibilité à un médicament (IC50) à partir de la chaîne SMILES d'une molécule et du profil multi-omique d'une lignée cellulaire cancéreuse, via un réseau de neurones Bi-Interaction entraîné sur les données CCLE. J'ai construit le modèle, le service d'inférence FastAPI et tout le produit Next.js : visualiseur de molécules 3D, criblage virtuel par lots, estimation d'incertitude et tableaux de bord d'entraînement.",
       },
       dentra: {
         title: "Dentra — le système d'exploitation des cabinets dentaires",
@@ -645,14 +645,14 @@ const fr: Dictionary = {
           "Livraison de fonctionnalités frontend et IA sur les produits Badis AI, dont l'assistant conversationnel Badis. L'entreprise a délivré une attestation de bonne exécution en fin de collaboration, saluant la qualité, le respect des délais et l'implication.",
       },
       "twin-covia": {
-        role: "Fondatrice & Lead Engineer",
+        role: "Cofondatrice & Lead Engineer",
         period: "2025 — Aujourd'hui",
         description:
           "Développement de Twin Covia de bout en bout : le modèle prédictif, l'API d'inférence et l'interface produit.",
       },
       casa: {
         role: "Web Designer & Développeuse",
-        period: "Mai 2024 — 2025",
+        period: "Mai 2024 — Aujourd'hui",
         description:
           "Conception et développement de sites clients de bout en bout, animation des ateliers de cadrage, déploiement sur Vercel et Netlify.",
       },
@@ -696,8 +696,8 @@ const fr: Dictionary = {
     certifications: "Certifications",
     languages: "Langues",
     educationItems: {
-      master: "Master 2 Biotechnologie (santé)",
-      licence: "Licence Biotechnologie",
+      engineer: "Diplôme d'Ingénieur d'État en Biotechnologie",
+      master: "Master Biotechnologie & Santé (double diplôme)",
     },
     communityItems: {
       biovatech: "Fondatrice — hackathon biotech",
